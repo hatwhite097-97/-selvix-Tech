@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="sw" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YASSER TECH SOLUTIONS | Tech, Design & Marketing</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22></text></svg>">
+    
+    <!-- Tailwind CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans:['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0044FF',
+                            dark: '#0A0F2C',
+                            light: '#F0F5FF',
+                            accent: '#00E676',
+                            purple: '#7C3AED'
+                        }
+                    },
+                    boxShadow: {
+                        'modern': '0 10px 40px -10px rgba(0,68,255,0.15)',
+                        'hover': '0 20px 40px -10px rgba(0,68,255,0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #FAFCFF; color: #111827; overflow-x: hidden; }
+        
+        /* Glassmorphism */
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(229, 231, 235, 0.5); }
+        
+        /* Slider Styles */
+        .slider-container { position: relative; overflow: hidden; touch-action: pan-y; }
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; visibility: hidden; transition: opacity 0.6s ease, transform 0.6s ease;
+            transform: scale(1.05);
+        }
+        .slide.active { opacity: 1; visibility: visible; transform: scale(1); }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* Gradient Text */
+        .text-gradient { background: linear-gradient(135deg, #0044FF, #00C6FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Smooth transitions */
+        .feature-card { transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -10px rgba(0,68,255,0.15); border-color: #0044FF; }
+        
+        /* FAQ Animation */
+        .faq-content { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .faq-content.open { max-height: 200px; opacity: 1; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-blue selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full glass-nav z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- YASSER TECH SOLUTIONS Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-brand-dark via-brand-blue to-blue-400 rounded-xl flex items-center justify-center text-white shadow-modern group-hover:rotate-12 transition-transform duration-300 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-white/20 w-full h-full transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                        <span class="font-extrabold text-2xl italic">Y</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="text-xl md:text-2xl font-extrabold tracking-tight text-brand-dark leading-none">YASSER <span class="text-brand-blue">TECH</span></span>
+                        <span class="text-[10px] md:text-xs font-bold text-gray-500 tracking-widest uppercase mt-0.5">Solutions</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-7">
+                    <a href="#nyumbani" class="text-gray-600 hover:text-brand-blue font-semibold transition text-sm">Nyumbani</a>
+                    <a href="#kuhusu" class="text-gray-600 hover:text-brand-blue font-semibold transition text-sm">Kuhusu Sisi</a>
+                    <a href="#huduma" class="text-gray-600 hover:text-brand-blue font-semibold transition text-sm">Huduma</a>
+                    <a href="#timu" class="text-gray-600 hover:text-brand-blue font-semibold transition text-sm">Timu</a>
+                    <a href="#maswali" class="text-gray-600 hover:text-brand-blue font-semibold transition text-sm">Maswali (FAQ)</a>
+                    <a href="#bei" class="text-gray-600 hover:text-brand-blue font-semibold transition text-sm">Gharama</a>
+                    <a href="#mawasiliano" class="bg-brand-dark hover:bg-brand-blue text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-modern flex items-center gap-2 text-sm">
+                        Anza Sasa <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="nyumbani" class="pt-36 pb-20 px-4 relative overflow-hidden">
+        <!-- Blur shapes -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            
+            <div data-aos="fade-up" class="text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-brand-light text-brand-blue font-semibold text-sm mb-6 border border-blue-100 shadow-sm">
+                    <span class="relative flex h-2.5 w-2.5">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-blue"></span>
+                    </span>
+                    Tupo Tayari Kuhudumia Biashara Yako
+                </div>
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] text-brand-dark mb-6">
+                    Suluhisho la <br> <span class="text-gradient">Teknolojia & Dijitali.</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                    Kutoka kutengeneza Website na Mifumo mikubwa, Bots za WhatsApp, hadi Digital Marketing na Mafunzo ya IT. **Yasser Tech Solutions** ndio jibu lako.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#huduma" class="bg-brand-blue hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold transition-all shadow-modern flex items-center justify-center gap-2 hover:scale-105">
+                        Huduma Zetu <i data-lucide="layers" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#mawasiliano" class="bg-white hover:bg-gray-50 text-brand-dark border-2 border-gray-200 px-8 py-4 rounded-full font-bold transition-all flex items-center justify-center hover:border-brand-blue">
+                        Wasiliana Nasi
+                    </a>
+                </div>
+            </div>
+
+            <!-- Modern Slider -->
+            <div data-aos="fade-left" class="relative w-full max-w-2xl mx-auto rounded-[32px] overflow-hidden bg-white shadow-2xl border-4 border-white aspect-[4/3] group">
+                <div class="slider-container w-full h-full rounded-[28px] overflow-hidden" id="mainSlider">
+                    <div class="slide active">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80" alt="Web Development">
+                        <div class="absolute bottom-0 w-full p-8 bg-gradient-to-t from-brand-dark/90 via-brand-dark/50 to-transparent">
+                            <h3 class="text-2xl font-bold text-white">System & Web Development</h3>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=80" alt="WhatsApp Bot">
+                        <div class="absolute bottom-0 w-full p-8 bg-gradient-to-t from-brand-dark/90 via-brand-dark/50 to-transparent">
+                            <h3 class="text-2xl font-bold text-white">Creating WhatsApp Bots</h3>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" alt="Digital Marketing">
+                        <div class="absolute bottom-0 w-full p-8 bg-gradient-to-t from-brand-dark/90 via-brand-dark/50 to-transparent">
+                            <h3 class="text-2xl font-bold text-white">Digital Marketing & Ads</h3>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80" alt="Tech Training">
+                        <div class="absolute bottom-0 w-full p-8 bg-gradient-to-t from-brand-dark/90 via-brand-dark/50 to-transparent">
+                            <h3 class="text-2xl font-bold text-white">Tech Training (Online & Offline)</h3>
+                        </div>
+                    </div>
+
+                    <!-- Arrows & Dots -->
+                    <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-brand-dark flex items-center justify-center shadow-lg transition-all scale-0 group-hover:scale-100 hover:bg-brand-blue hover:text-white">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-brand-dark flex items-center justify-center shadow-lg transition-all scale-0 group-hover:scale-100 hover:bg-brand-blue hover:text-white">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+                    <div class="absolute top-6 right-6 flex gap-2 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full" id="dotsContainer"></div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Kuhusu Sisi (About Us) -->
+    <section id="kuhusu" class="py-20 px-4 bg-white border-y border-gray-100 relative">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" class="relative rounded-[2rem] overflow-hidden shadow-xl aspect-square md:aspect-video lg:aspect-square">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" alt="Team Working" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-brand-dark/10"></div>
+                <!-- Floating badge -->
+                <div class="absolute bottom-8 left-8 bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-white/40">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center text-white">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-brand-dark">100%</p>
+                            <p class="text-sm font-semibold text-gray-600">Kazi Yenye Ubora</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="fade-left">
+                <h2 class="text-brand-blue font-bold tracking-widest uppercase text-sm mb-2">Kuhusu Sisi</h2>
+                <h3 class="text-4xl font-extrabold text-brand-dark mb-6">Wataalam wa Kutatua Changamoto za Kidijitali</h3>
+                <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                    <strong>Yasser Tech Solutions</strong> ni kampuni inayoongoza katika utoaji wa huduma za teknolojia na masoko ya mtandaoni. Tunasaidia wafanyabiashara, makampuni, na taasisi kurahisisha kazi zao kupitia mifumo ya kisasa.
+                </p>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                    Tunaamini katika ubunifu, usalama wa taarifa, na matokeo yanayoonekana haraka. Kuanzia kutengeneza bots za WhatsApp, mifumo tata ya IT, hadi kufundisha vijana masuala ya TEHAMA.
+                </p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center gap-3 font-semibold text-brand-dark"><i data-lucide="check-circle" class="text-brand-accent w-6 h-6"></i> Timu yenye weledi mkubwa</li>
+                    <li class="flex items-center gap-3 font-semibold text-brand-dark"><i data-lucide="check-circle" class="text-brand-accent w-6 h-6"></i> Msaada wa kiufundi masaa 24/7</li>
+                    <li class="flex items-center gap-3 font-semibold text-brand-dark"><i data-lucide="check-circle" class="text-brand-accent w-6 h-6"></i> Teknolojia mpya na salama</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Huduma Zetu (Our Services) - Updated to exactly match the prompt -->
+    <section id="huduma" class="py-20 px-4 bg-brand-light/30 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-brand-blue font-bold tracking-widest uppercase text-sm mb-2">Huduma Tunazotoa</h2>
+                <h3 class="text-4xl font-extrabold text-brand-dark mb-4">OUR SERVICES</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Tunatoa huduma zenye kugusa kila nyanja ya ukuaji wa biashara yako mtandaoni.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 1. WhatsApp Bot -->
+                <div class="feature-card bg-white rounded-[28px] p-8 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center mb-6 text-green-500">
+                        <i data-lucide="bot" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Creating a WhatsApp Bot</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Tunatengeneza mfumo wa WhatsApp Bot (Auto-reply) unaojibu wateja wako moja kwa moja na kufanya mauzo masaa 24/7 bila wewe kuwepo hewani.
+                    </p>
+                </div>
+
+                <!-- 2. Web & System -->
+                <div class="feature-card bg-white rounded-[28px] p-8 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mb-6 text-brand-blue">
+                        <i data-lucide="layout-dashboard" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Website & System Development</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Uundaji wa tovuti za kisasa na mifumo ya uendeshaji (E-commerce, Mifumo ya Shule/Hospitali, n.k.) inayofanya kazi kwa usahihi na kasi.
+                    </p>
+                </div>
+
+                <!-- 3. Logo & Ads Design -->
+                <div class="feature-card bg-white rounded-[28px] p-8 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center mb-6 text-purple-600">
+                        <i data-lucide="pen-tool" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Logo & Advertising Design</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Tunabuni Logo zenye muonekano wa kiprofeshinali, vipeperushi (flyers), na michoro ya kutangaza bidhaa au huduma zako mitandaoni.
+                    </p>
+                </div>
+
+                <!-- 4. VCFs -->
+                <div class="feature-card bg-white rounded-[28px] p-8 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-50 flex items-center justify-center mb-6 text-yellow-600">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Distributing VCFs (Status Viewers)</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Tunakusaidia kupata watazamaji wengi wa status (Status Viewers) kwenye WhatsApp yako kwa kusambaza mafaili ya VCF yenye contacts hai.
+                    </p>
+                </div>
+
+                <!-- 5. Tech Training -->
+                <div class="feature-card bg-white rounded-[28px] p-8 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center mb-6 text-orange-600">
+                        <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Tech Training (Online & Offline)</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Tunatoa mafunzo ya vitendo kwenye nyanja mbalimbali za TEHAMA kwa njia ya mtandao na madarasa ya ana kwa ana.
+                    </p>
+                </div>
+
+                <!-- 6. Digital Marketing -->
+                <div class="feature-card bg-white rounded-[28px] p-8 border border-gray-100 shadow-sm" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-50 flex items-center justify-center mb-6 text-pink-500">
+                        <i data-lucide="megaphone" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Digital Marketing Services</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Huduma za matangazo ya kulipia (Sponsored Ads) Google, Facebook, na Instagram kuhakikisha unapata wateja na kukuza brand yako.
+                    </p>
+                </div>
+
+                <!-- 7. IT Consulting (Spans centrally if space allows) -->
+                <div class="feature-card bg-white rounded-[28px] p-8 border border-gray-100 shadow-sm lg:col-span-3 lg:w-2/3 mx-auto" data-aos="fade-up" data-aos-delay="700">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-50 flex items-center justify-center shrink-0 text-indigo-600">
+                            <i data-lucide="briefcase" class="w-8 h-8"></i>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h3 class="text-xl font-bold text-brand-dark mb-2">Professional IT Consulting</h3>
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                Ushauri elekezi na wa kitaalam kuhusu usalama wa mitandao, manunuzi ya vifaa vya IT, na mikakati ya kidijitali kusaidia kampuni yako kufanya kazi kwa ufanisi zaidi bila kupoteza rasilimali.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timu Yetu (Our Team) - Updated exactly as requested -->
+    <section id="timu" class="py-20 px-4 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-brand-blue font-bold tracking-widest uppercase text-sm mb-2">Wataalam Wetu</h2>
+                <h3 class="text-4xl font-extrabold text-brand-dark mb-4">Timu ya Yasser Tech Solutions</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Watu sahihi walio nyuma ya mafanikio ya kazi zetu.</p>
+            </div>
+
+            <!-- 4 Grid Team layout -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Yassri (Developer) -->
+                <div class="group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] mb-5 shadow-lg border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="Yassri Developer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-brand-blue flex items-center justify-center hover:bg-brand-blue hover:text-white transition-colors shadow-lg"><i data-lucide="code" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-brand-dark">Yassri</h3>
+                        <p class="text-brand-blue font-semibold mt-1 text-sm">Lead Developer & Founder</p>
+                    </div>
+                </div>
+
+                <!-- Selvix (Developer) -->
+                <div class="group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] mb-5 shadow-lg border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Selvix Developer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-brand-blue flex items-center justify-center hover:bg-brand-blue hover:text-white transition-colors shadow-lg"><i data-lucide="github" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-brand-dark">Selvix</h3>
+                        <p class="text-brand-blue font-semibold mt-1 text-sm">Senior Software Engineer</p>
+                    </div>
+                </div>
+
+                <!-- Digital Marketing -->
+                <div class="group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] mb-5 shadow-lg border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&q=80" alt="Digital Marketing" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-brand-blue flex items-center justify-center hover:bg-brand-blue hover:text-white transition-colors shadow-lg"><i data-lucide="trending-up" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-brand-dark">Michael</h3>
+                        <p class="text-brand-blue font-semibold mt-1 text-sm">Digital Marketing Expert</p>
+                    </div>
+                </div>
+
+                <!-- Camera Man -->
+                <div class="group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] mb-5 shadow-lg border border-gray-100">
+                        <img src="https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?auto=format&fit=crop&w=600&q=80" alt="Juma Camera Man" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white text-brand-blue flex items-center justify-center hover:bg-brand-blue hover:text-white transition-colors shadow-lg"><i data-lucide="camera" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-brand-dark">Juma</h3>
+                        <p class="text-brand-blue font-semibold mt-1 text-sm">Camera Man / Media Prod.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Maswali Yanayoulizwa Sana (FAQ) -->
+    <section id="maswali" class="py-20 px-4 bg-brand-light/40 border-y border-gray-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-brand-blue font-bold tracking-widest uppercase text-sm mb-2">Msaada</h2>
+                <h3 class="text-4xl font-extrabold text-brand-dark mb-4">Maswali Yanayoulizwa Sana (FAQ)</h3>
+                <p class="text-gray-600 text-lg">Pata majibu ya haraka kuhusu huduma zetu hapa chini.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden" data-aos="fade-up">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(1)">
+                        <span class="font-bold text-brand-dark text-lg">Gharama za kutengeneza Website ni shilingi ngapi?</span>
+                        <i data-lucide="chevron-down" id="faq-icon-1" class="w-5 h-5 text-brand-blue transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-1" class="faq-content px-6 bg-gray-50/50">
+                        <p class="pb-5 text-gray-600">
+                            Tuna vifurushi tofauti kulingana na ukubwa wa mahitaji yako. Kifurushi chetu cha kuanzia (Starter) ni TZS 350,000/= ambacho kinajumuisha Domain na Hosting ya bure kwa mwaka mzima.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(2)">
+                        <span class="font-bold text-brand-dark text-lg">Jinsi ya kupata huduma ya WhatsApp Bot?</span>
+                        <i data-lucide="chevron-down" id="faq-icon-2" class="w-5 h-5 text-brand-blue transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-2" class="faq-content px-6 bg-gray-50/50">
+                        <p class="pb-5 text-gray-600">
+                            Ni rahisi sana. Utatuunganisha na namba unayotaka itumike (Business WhatsApp), kisha tutatengeneza mfumo wa majibu (flows/menus) inayoendana na biashara yako ili wateja wako wajibiwe automatiki.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(3)">
+                        <span class="font-bold text-brand-dark text-lg">Je, Tech Training zenu ni kwa wanaoanza kabisa?</span>
+                        <i data-lucide="chevron-down" id="faq-icon-3" class="w-5 h-5 text-brand-blue transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-3" class="faq-content px-6 bg-gray-50/50">
+                        <p class="pb-5 text-gray-600">
+                            Ndiyo! Tuna madarasa ya aina tofauti kuanzia Beginner (wanaoanza sifuri) hadi Advanced level. Mafunzo haya yanatolewa Online na Offline kwa vitendo kabisa.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(4)">
+                        <span class="font-bold text-brand-dark text-lg">Inachukua muda gani kukamilisha Website au Mfumo?</span>
+                        <i data-lucide="chevron-down" id="faq-icon-4" class="w-5 h-5 text-brand-blue transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-4" class="faq-content px-6 bg-gray-50/50">
+                        <p class="pb-5 text-gray-600">
+                            Inategemea na ukubwa wa mfumo. Kwa Website ya kawaida (Kurasa 1-5), inachukua siku 3 mpaka 7 tu. Kwa mifumo mikubwa (kama shule au E-commerce), inaweza kuchukua wiki 2 hadi mwezi 1.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner ya Domain na Hosting Bure -->
+    <section class="py-16 px-4">
+        <div class="max-w-7xl mx-auto" data-aos="zoom-in">
+            <div class="bg-gradient-to-r from-brand-dark to-brand-blue rounded-[32px] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
+                <i data-lucide="globe-2" class="absolute -right-10 -bottom-10 w-64 h-64 text-white/10"></i>
+                
+                <div class="relative z-10 md:w-2/3 text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Pata Domain na Hosting Bure! 🎁</h2>
+                    <p class="text-blue-100 text-lg mb-6 leading-relaxed">
+                        Kwa kila mteja anayetengeneza Website na sisi, tunatoa <strong>Hosting ya bure kwa mwaka mzima</strong> pamoja na kuchagua Domain yoyote uipendayo:
+                    </p>
+                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+                        <span class="bg-white/20 backdrop-blur border border-white/30 px-4 py-2 rounded-lg font-bold">.co.tz</span>
+                        <span class="bg-white/20 backdrop-blur border border-white/30 px-4 py-2 rounded-lg font-bold">.com</span>
+                        <span class="bg-white/20 backdrop-blur border border-white/30 px-4 py-2 rounded-lg font-bold">.net</span>
+                        <span class="bg-white/20 backdrop-blur border border-white/30 px-4 py-2 rounded-lg font-bold">.org</span>
+                    </div>
+                </div>
+                <div class="relative z-10">
+                    <a href="#mawasiliano" class="inline-block bg-brand-accent text-brand-dark font-bold text-lg px-8 py-4 rounded-full shadow-[0_0_20px_rgba(0,230,118,0.4)] hover:scale-105 transition-transform">
+                        Daka Offa Hii Sasa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="mawasiliano" class="bg-brand-dark text-white pt-16 pb-8 px-4 mt-10 rounded-t-[3rem]">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10 mb-12">
+            <div class="md:col-span-2">
+                <a href="#" class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-brand-dark via-brand-blue to-blue-400 rounded-xl flex items-center justify-center text-white">
+                        <span class="font-extrabold text-2xl italic">Y</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="text-2xl font-extrabold tracking-tight text-white leading-none">YASSER <span class="text-brand-blue">TECH</span></span>
+                        <span class="text-xs font-bold text-gray-400 tracking-widest uppercase mt-0.5">Solutions</span>
+                    </div>
+                </a>
+                <p class="text-gray-400 max-w-sm font-medium leading-relaxed">
+                    Ubunifu, Teknolojia, na Matokeo. Tunajivunia kuwa sehemu ya mafanikio ya kidijitali ya mamia ya wafanyabiashara.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold mb-4">Viungo Muhimu</h4>
+                <ul class="space-y-3 text-gray-400 font-medium">
+                    <li><a href="#kuhusu" class="hover:text-brand-blue transition-colors">Kuhusu Sisi</a></li>
+                    <li><a href="#huduma" class="hover:text-brand-blue transition-colors">Huduma Zetu</a></li>
+                    <li><a href="#maswali" class="hover:text-brand-blue transition-colors">Maswali (FAQ)</a></li>
+                    <li><a href="#timu" class="hover:text-brand-blue transition-colors">Timu Yetu</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-bold mb-4">Wasiliana Nasi</h4>
+                <div class="space-y-3 text-gray-400 font-medium mb-6">
+                    <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> +255 7XX XXX XXX</p>
+                    <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> info@yassertech.co.tz</p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-blue transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-blue transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-blue transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 text-center text-gray-500 font-medium">
+            &copy; 2024 Yasser Tech Solutions. Code with ❤️ by Yassri & Selvix.
+        </div>
+    </footer>
+
+    <!-- Scripts Zote Kamili -->
+    <script>
+        // Anzisha icons na animations
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Navbar inabadilika ukiscroll chini
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // --- Mfumo wa FAQ (Accordion) ---
+        function toggleFAQ(id) {
+            const content = document.getElementById('faq-content-' + id);
+            const icon = document.getElementById('faq-icon-' + id);
+            
+            // Funga zote kwanza (kama unataka ifunguke moja moja, la sivyo ondoa loop hii)
+            for(let i=1; i<=4; i++) {
+                if(i !== id) {
+                    document.getElementById('faq-content-' + i).classList.remove('open');
+                    document.getElementById('faq-icon-' + i).style.transform = 'rotate(0deg)';
+                }
+            }
+
+            // Fungua au funga iliyobonyezwa
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- Mfumo wa Slider ---
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('dotsContainer');
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Tengeneza vidoti vya slider
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `w-2 h-2 rounded-full cursor-pointer transition-all duration-300 ${i === 0 ? 'bg-white w-6' : 'bg-white/50 hover:bg-white/80'}`;
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        });
+        const dots = dotsContainer.children;
+
+        // Kubadilisha picha
+        function updateSlider(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].className = 'w-2 h-2 rounded-full cursor-pointer transition-all duration-300 bg-white/50 hover:bg-white/80';
+            
+            currentSlide = index;
+            if(currentSlide >= slides.length) currentSlide = 0;
+            if(currentSlide < 0) currentSlide = slides.length - 1;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].className = 'w-2 h-2 rounded-full cursor-pointer transition-all duration-300 bg-white w-6';
+        }
+
+        function nextSlide() { updateSlider(currentSlide + 1); }
+        function prevSlide() { updateSlider(currentSlide - 1); }
+        function goToSlide(n) { updateSlider(n); resetInterval(); }
+
+        document.getElementById('nextBtn').addEventListener('click', () => { nextSlide(); resetInterval(); });
+        document.getElementById('prevBtn').addEventListener('click', () => { prevSlide(); resetInterval(); });
+
+        // Mfumo wa kuswipe kwenye simu (Touch controls)
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const sliderElement = document.getElementById('mainSlider');
+
+        sliderElement.addEventListener('touchstart', e => { 
+            touchStartX = e.changedTouches[0].screenX; 
+        }, {passive: true});
+        
+        sliderElement.addEventListener('touchend', e => { 
+            touchEndX = e.changedTouches[0].screenX; 
+            handleSwipe();
+        }, {passive: true});
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) { nextSlide(); resetInterval(); }
+            if (touchEndX > touchStartX + 50) { prevSlide(); resetInterval(); }
+        }
+
+        // Auto play
+        function startInterval() { slideInterval = setInterval(nextSlide, 5000); }
+        function resetInterval() { clearInterval(slideInterval); startInterval(); }
+        
+        startInterval(); // Anzisha slider
+    </script>
+</body>
+  </html>
